@@ -145,7 +145,7 @@ export function WrappedExperience({
       />
 
       {/* Main Story Card */}
-      <div className="relative z-20 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-6 py-6 text-center">
+      <div className="relative z-20 mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-4 text-center">
         <div
           key={`${activeSlide.id}-${currentIndex}`}
           className={`w-full ${skipAnimations ? '' : 'animate-story-enter'}`}
@@ -377,7 +377,7 @@ export function WrappedExperience({
 
       {/* Bottom navigation & share */}
       <div
-        className="relative z-30 mx-auto flex w-full max-w-2xl items-center justify-between px-4 pb-5 sm:px-6 sm:pb-7"
+        className="relative z-30 mx-auto flex w-full max-w-2xl shrink-0 items-center justify-between px-4 pt-2 pb-5 sm:px-6 sm:pb-7"
         onClick={(e) => e.stopPropagation()}
       >
         <Button

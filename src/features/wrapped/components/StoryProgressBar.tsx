@@ -19,7 +19,7 @@ export function StoryProgressBar({
 }: StoryProgressBarProps) {
   return (
     <div
-      className="relative z-30 mx-auto w-full max-w-2xl px-4 pt-4 sm:px-6 sm:pt-6"
+      className="relative z-30 mx-auto w-full max-w-2xl shrink-0 px-4 pt-4 pb-2 sm:px-6 sm:pt-6"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Segmented progress bars */}

@@ -145,23 +145,23 @@ export function WrappedExperience({
       />
 
       {/* Main Story Card */}
-      <div className="relative z-20 mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-4 text-center">
+      <div className="relative z-20 mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col items-center justify-center overflow-x-hidden overflow-y-auto px-4 py-4 text-center sm:px-6">
         <div
           key={`${activeSlide.id}-${currentIndex}`}
-          className={`w-full ${skipAnimations ? '' : 'animate-story-enter'}`}
+          className={`w-full min-w-0 ${skipAnimations ? '' : 'animate-story-enter'}`}
         >
-          <Text variant="overline" tone="accent" className="mb-4 block">
+          <Text variant="overline" tone="accent" className="mb-3 sm:mb-4 block break-words">
             {activeSlide.eyebrow}
           </Text>
 
           <Text
             variant="display"
-            className={`mb-5 ${
+            className={`mb-4 sm:mb-5 break-words ${
               activeSlide.id === 'year-in-messages'
                 ? 'text-5xl sm:text-7xl text-[#25D366]'
                 : activeSlide.id === 'signature-emoji'
                   ? 'text-6xl sm:text-7xl'
-                  : ''
+                  : 'text-3xl sm:text-5xl md:text-6xl'
             }`}
           >
             {activeSlide.title}
@@ -179,44 +179,41 @@ export function WrappedExperience({
 
           {/* Slide-specific minimalist visuals */}
           {activeSlide.id === 'year-in-messages' && statistics.sentVsReceived ? (
-            <div className="mx-auto mt-8 inline-flex items-center gap-6 rounded-2xl border border-[rgba(134,150,160,0.18)] bg-[#111B21]/85 px-6 py-4">
-              <div>
-                <div className="text-2xl font-bold text-[#25D366] tabular-nums">
+            <div className="mx-auto mt-7 grid w-full max-w-sm grid-cols-3 divide-x divide-[rgba(134,150,160,0.2)] rounded-2xl border border-[rgba(134,150,160,0.18)] bg-[#111B21]/85 px-2 py-3.5 sm:px-4 sm:py-4">
+              <div className="px-1">
+                <div className="text-xl sm:text-2xl font-bold text-[#25D366] tabular-nums">
                   {statistics.sentVsReceived.sent.toLocaleString('en-US')}
                 </div>
-                <div className="text-xs text-[#8696A0]">Sent</div>
+                <div className="text-[11px] sm:text-xs text-[#8696A0]">Sent</div>
               </div>
-              <div className="h-8 w-px bg-[rgba(134,150,160,0.2)]" />
-              <div>
-                <div className="text-2xl font-bold text-[#E9EDEF] tabular-nums">
+              <div className="px-1">
+                <div className="text-xl sm:text-2xl font-bold text-[#E9EDEF] tabular-nums">
                   {statistics.sentVsReceived.received.toLocaleString('en-US')}
                 </div>
-                <div className="text-xs text-[#8696A0]">Received</div>
+                <div className="text-[11px] sm:text-xs text-[#8696A0]">Received</div>
               </div>
-              <div className="h-8 w-px bg-[rgba(134,150,160,0.2)]" />
-              <div>
-                <div className="text-2xl font-bold text-[#E9EDEF] tabular-nums">
+              <div className="px-1">
+                <div className="text-xl sm:text-2xl font-bold text-[#E9EDEF] tabular-nums">
                   {statistics.totalWords.toLocaleString('en-US')}
                 </div>
-                <div className="text-xs text-[#8696A0]">Words</div>
+                <div className="text-[11px] sm:text-xs text-[#8696A0]">Words</div>
               </div>
             </div>
           ) : null}
 
           {activeSlide.id === 'busiest-day' ? (
-            <div className="mx-auto mt-8 inline-flex items-center gap-6 rounded-2xl border border-[rgba(134,150,160,0.18)] bg-[#111B21]/85 px-6 py-4">
-              <div>
-                <div className="text-2xl font-bold text-[#25D366] tabular-nums">
+            <div className="mx-auto mt-7 grid w-full max-w-xs grid-cols-2 divide-x divide-[rgba(134,150,160,0.2)] rounded-2xl border border-[rgba(134,150,160,0.18)] bg-[#111B21]/85 px-3 py-3.5 sm:px-5 sm:py-4">
+              <div className="px-2">
+                <div className="text-xl sm:text-2xl font-bold text-[#25D366] tabular-nums">
                   {statistics.weekdayVsWeekend.weekdayPercentage}%
                 </div>
-                <div className="text-xs text-[#8696A0]">Weekdays</div>
+                <div className="text-[11px] sm:text-xs text-[#8696A0]">Weekdays</div>
               </div>
-              <div className="h-8 w-px bg-[rgba(134,150,160,0.2)]" />
-              <div>
-                <div className="text-2xl font-bold text-[#E9EDEF] tabular-nums">
+              <div className="px-2">
+                <div className="text-xl sm:text-2xl font-bold text-[#E9EDEF] tabular-nums">
                   {statistics.weekdayVsWeekend.weekendPercentage}%
                 </div>
-                <div className="text-xs text-[#8696A0]">Weekends</div>
+                <div className="text-[11px] sm:text-xs text-[#8696A0]">Weekends</div>
               </div>
             </div>
           ) : null}
@@ -247,26 +244,24 @@ export function WrappedExperience({
           ) : null}
 
           {activeSlide.id === 'group-intro' ? (
-            <div className="mx-auto mt-8 inline-flex items-center gap-6 rounded-2xl border border-[rgba(134,150,160,0.18)] bg-[#111B21]/85 px-6 py-4">
-              <div>
-                <div className="text-2xl font-bold text-[#25D366] tabular-nums">
+            <div className="mx-auto mt-7 grid w-full max-w-sm grid-cols-3 divide-x divide-[rgba(134,150,160,0.2)] rounded-2xl border border-[rgba(134,150,160,0.18)] bg-[#111B21]/85 px-2 py-3.5 sm:px-4 sm:py-4">
+              <div className="px-1">
+                <div className="text-xl sm:text-2xl font-bold text-[#25D366] tabular-nums">
                   {statistics.totalMessages.toLocaleString('en-US')}
                 </div>
-                <div className="text-xs text-[#8696A0]">Messages</div>
+                <div className="text-[11px] sm:text-xs text-[#8696A0]">Messages</div>
               </div>
-              <div className="h-8 w-px bg-[rgba(134,150,160,0.2)]" />
-              <div>
-                <div className="text-2xl font-bold text-[#E9EDEF] tabular-nums">
+              <div className="px-1">
+                <div className="text-xl sm:text-2xl font-bold text-[#E9EDEF] tabular-nums">
                   {statistics.participantRankings.length}
                 </div>
-                <div className="text-xs text-[#8696A0]">Active Members</div>
+                <div className="text-[11px] sm:text-xs text-[#8696A0]">Members</div>
               </div>
-              <div className="h-8 w-px bg-[rgba(134,150,160,0.2)]" />
-              <div>
-                <div className="text-2xl font-bold text-[#E9EDEF] tabular-nums">
+              <div className="px-1">
+                <div className="text-xl sm:text-2xl font-bold text-[#E9EDEF] tabular-nums">
                   {statistics.totalWords.toLocaleString('en-US')}
                 </div>
-                <div className="text-xs text-[#8696A0]">Words</div>
+                <div className="text-[11px] sm:text-xs text-[#8696A0]">Words</div>
               </div>
             </div>
           ) : null}

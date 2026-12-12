@@ -44,13 +44,13 @@ export function MonthlyBarsVisual({
   return (
     <div
       aria-label="Monthly message activity"
-      className="mx-auto mt-8 flex h-36 w-full max-w-lg items-end justify-center gap-2 rounded-2xl border border-[rgba(134,150,160,0.16)] bg-[#111B21]/85 px-4 pt-6 pb-3"
+      className="mx-auto mt-8 flex h-36 w-full max-w-lg items-end justify-center gap-1 sm:gap-2 rounded-2xl border border-[rgba(134,150,160,0.16)] bg-[#111B21]/85 px-2.5 pt-6 pb-3 sm:px-4"
     >
       {visible.map((m, idx) => {
         const heightPct = Math.max(12, Math.round((m.count / maxCount) * 100));
         const isPeak = m.monthKey === peakMonthKey;
         return (
-          <div key={m.monthKey} className="flex flex-1 flex-col items-center gap-1.5">
+          <div key={m.monthKey} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
             <div className="flex h-20 w-full items-end justify-center">
               <div
                 className={`w-full max-w-[28px] rounded-t-md ${
@@ -63,7 +63,7 @@ export function MonthlyBarsVisual({
               />
             </div>
             <span
-              className={`text-[10px] font-medium ${
+              className={`truncate text-[9px] sm:text-[10px] font-medium ${
                 isPeak ? 'text-[#25D366]' : 'text-[#8696A0]'
               }`}
             >
@@ -338,26 +338,24 @@ export function GroupMvpRevealVisual({
   mvp: NonNullable<ChatStatistics['mostActiveParticipant']>;
 }) {
   return (
-    <div className="mx-auto mt-8 inline-flex items-center gap-6 rounded-2xl border border-[#25D366]/40 bg-[#111B21]/90 px-6 py-4 shadow-[0_0_32px_rgba(37,211,102,0.14)]">
-      <div>
-        <div className="text-2xl font-extrabold text-[#25D366] tabular-nums">
+    <div className="mx-auto mt-7 grid w-full max-w-sm grid-cols-3 divide-x divide-[rgba(134,150,160,0.2)] rounded-2xl border border-[#25D366]/40 bg-[#111B21]/90 px-2 py-3.5 shadow-[0_0_32px_rgba(37,211,102,0.14)] sm:px-4 sm:py-4">
+      <div className="px-1">
+        <div className="text-xl sm:text-2xl font-extrabold text-[#25D366] tabular-nums">
           #1
         </div>
-        <div className="text-xs text-[#8696A0]">Rank</div>
+        <div className="text-[11px] sm:text-xs text-[#8696A0]">Rank</div>
       </div>
-      <div className="h-8 w-px bg-[rgba(134,150,160,0.2)]" />
-      <div>
-        <div className="text-2xl font-bold text-[#E9EDEF] tabular-nums">
+      <div className="px-1">
+        <div className="text-xl sm:text-2xl font-bold text-[#E9EDEF] tabular-nums">
           {mvp.messageCount.toLocaleString('en-US')}
         </div>
-        <div className="text-xs text-[#8696A0]">Messages</div>
+        <div className="text-[11px] sm:text-xs text-[#8696A0]">Messages</div>
       </div>
-      <div className="h-8 w-px bg-[rgba(134,150,160,0.2)]" />
-      <div>
-        <div className="text-2xl font-bold text-[#25D366] tabular-nums">
+      <div className="px-1">
+        <div className="text-xl sm:text-2xl font-bold text-[#25D366] tabular-nums">
           {mvp.percentage}%
         </div>
-        <div className="text-xs text-[#8696A0]">Group Share</div>
+        <div className="text-[11px] sm:text-xs text-[#8696A0]">Group Share</div>
       </div>
     </div>
   );

@@ -18,20 +18,25 @@ export function AppShell({ children }: AppShellProps) {
 
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-30 border-b border-[rgba(134,150,160,0.14)] bg-[#111B21]/85 backdrop-blur-md">
-        <PageContainer className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#25D366] text-[#0B141A] shadow-[0_0_20px_rgba(37,211,102,0.28)]">
-              <MessageCircle className="h-5 w-5 stroke-[2.25]" />
+        <PageContainer className="flex h-14 sm:h-16 items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-[#0B141A] shadow-[0_0_20px_rgba(37,211,102,0.28)]">
+              <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5 stroke-[2.25]" />
             </div>
-            <div className="flex items-baseline gap-2">
-              <Text as="span" variant="h3" className="text-base sm:text-lg">
+            <div className="flex min-w-0 items-baseline gap-2">
+              <Text as="span" variant="h3" className="truncate text-sm sm:text-lg">
                 WhatsApp Wrapped
               </Text>
             </div>
           </div>
 
-          <Badge tone="accent" icon={<Lock className="h-3.5 w-3.5" />}>
-            100% Local &amp; Private
+          <Badge
+            tone="accent"
+            icon={<Lock className="h-3 w-3 sm:h-3.5 sm:w-3.5" />}
+            className="shrink-0 whitespace-nowrap px-2.5 py-1 text-[11px] sm:px-3 sm:text-xs"
+          >
+            <span className="sm:hidden">100% Private</span>
+            <span className="hidden sm:inline">100% Local &amp; Private</span>
           </Badge>
         </PageContainer>
       </header>
@@ -40,8 +45,8 @@ export function AppShell({ children }: AppShellProps) {
       <main className="relative z-10 flex-1">{children}</main>
 
       {/* Footer */}
-      <footer className="border-t border-[rgba(134,150,160,0.14)] bg-[#111B21]/60 py-6">
-        <PageContainer className="flex flex-col items-center justify-between gap-2 sm:flex-row">
+      <footer className="border-t border-[rgba(134,150,160,0.14)] bg-[#111B21]/60 py-5 sm:py-6">
+        <PageContainer className="flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
           <Text variant="caption" tone="secondary">
             Your chats never leave your device. Zero file uploads.
           </Text>

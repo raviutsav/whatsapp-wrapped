@@ -8,14 +8,14 @@ export interface LandingPageProps {
 
 export function LandingPage({ onStartUpload }: LandingPageProps) {
   return (
-    <PageContainer className="py-14 sm:py-20 lg:py-24">
+    <PageContainer className="py-10 sm:py-20 lg:py-24">
       {/* Hero Section */}
       <section className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <Badge tone="accent" icon={<Sparkles className="h-3.5 w-3.5" />} className="mb-6">
+        <Badge tone="accent" icon={<Sparkles className="h-3.5 w-3.5" />} className="mb-5 sm:mb-6">
           Year in Review &middot; Built for Privacy
         </Badge>
 
-        <Text variant="display" className="mb-5">
+        <Text variant="display" className="mb-4 text-3xl sm:mb-5 sm:text-5xl md:text-6xl">
           Your WhatsApp year,{' '}
           <span className="text-[#25D366]">unwrapped</span> in seconds.
         </Text>
@@ -23,19 +23,20 @@ export function LandingPage({ onStartUpload }: LandingPageProps) {
         <Text
           variant="body"
           tone="secondary"
-          className="mb-9 max-w-xl text-base sm:text-lg"
+          className="mb-7 max-w-xl text-sm sm:mb-9 sm:text-lg"
         >
           Turn your exported WhatsApp chat history into a fast, private, story-driven
           recap—crafted right in your browser without a single message leaving your
           device.
         </Text>
 
-        <div className="flex flex-col items-center gap-3 sm:flex-row">
+        <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
           <Button
             size="lg"
             leftIcon={<Upload className="h-4 w-4" />}
             rightIcon={<ArrowRight className="h-4 w-4" />}
             onClick={onStartUpload}
+            className="w-full sm:w-auto"
           >
             Upload WhatsApp Chat
           </Button>

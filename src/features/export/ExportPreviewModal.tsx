@@ -188,7 +188,7 @@ export function ExportPreviewModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-[var(--radius-card)] border border-[rgba(134,150,160,0.24)] bg-[#111B21] p-5 sm:p-6 text-[#E9EDEF] shadow-2xl"
+        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-[var(--radius-card)] border border-[rgba(134,150,160,0.24)] bg-[#111B21] p-4 sm:p-6 text-[#E9EDEF] shadow-2xl"
       >
         <div className="mb-4 flex items-center justify-between">
           <div>
@@ -212,7 +212,7 @@ export function ExportPreviewModal({
           className={`mb-4 grid gap-1.5 rounded-xl bg-[#0B141A] p-1 ${
             isGroup
               ? result.insights.awards.length > 0
-                ? 'grid-cols-4'
+                ? 'grid-cols-2 sm:grid-cols-4'
                 : 'grid-cols-3'
               : 'grid-cols-2'
           }`}

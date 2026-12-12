@@ -204,23 +204,43 @@ export function buildExportSummaryPayload(
     ? maskPhoneNumbers(rawTitle)
     : 'WhatsApp Wrapped';
 
+  const isGroup = insights.conversationType === 'group';
   const highlights: ExportMetricItem[] = [
     {
       label: 'Total Messages',
       value: statistics.totalMessages.toLocaleString('en-US'),
     },
+    isGroup && statistics.mostActiveParticipant
+      ? {
+          label: 'Group MVP',
+          value: sanitizeParticipantName(
+            statistics.mostActiveParticipant.sender,
+            0,
+            options,
+          ),
+        }
+      : statistics.sentVsReceived
+        ? {
+            label: 'Sent / Received',
+            value: `${statistics.sentVsReceived.sentPercentage}% / ${statistics.sentVsReceived.receivedPercentage}%`,
+          }
+        : {
+            label: 'Total Words',
+            value: statistics.totalWords.toLocaleString('en-US'),
+          },
     {
       label: 'Active Days',
       value: statistics.activeDays.toLocaleString('en-US'),
     },
-    {
-      label: 'Longest Streak',
-      value: `${statistics.longestStreak.days} days`,
-    },
-    {
-      label: 'Total Words',
-      value: statistics.totalWords.toLocaleString('en-US'),
-    },
+    statistics.busiestDate
+      ? {
+          label: 'Busiest Day',
+          value: statistics.busiestDate.dateKey,
+        }
+      : {
+          label: 'Longest Streak',
+          value: `${statistics.longestStreak.days} days`,
+        },
   ];
 
   if (statistics.mostActiveHour) {
@@ -236,9 +256,14 @@ export function buildExportSummaryPayload(
       label: 'Top Emoji',
       value: `${topEmoji.emoji} (${topEmoji.count.toLocaleString('en-US')})`,
     });
+  } else {
+    highlights.push({
+      label: 'Total Words',
+      value: statistics.totalWords.toLocaleString('en-US'),
+    });
   }
 
-  const topAwards = insights.awards.slice(0, 3).map((award, idx) => {
+  const topAwards = insights.awards.slice(0, 4).map((award, idx) => {
     const winnerIdx = statistics.participantRankings.findIndex(
       (p) => p.sender === award.winner,
     );

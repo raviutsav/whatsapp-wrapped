@@ -390,10 +390,10 @@ export function WrappedExperience({
           variant="ghost"
           size="sm"
           leftIcon={<Share2 className="h-4 w-4 text-[#25D366]" />}
-          onClick={() => setExportModalMode(isFinalSlide ? 'summary' : 'card')}
+          onClick={() => setExportModalMode('summary')}
           aria-label="Share or export card"
         >
-          Share Card
+          Share Summary
         </Button>
 
         <Button

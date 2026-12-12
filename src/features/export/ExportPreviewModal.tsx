@@ -31,11 +31,11 @@ export interface ExportPreviewModalProps {
 export function ExportPreviewModal({
   slide,
   result,
-  initialMode = 'card',
+  initialMode = 'summary',
   onClose,
 }: ExportPreviewModalProps) {
   const [mode, setMode] = useState<ExportMode>(initialMode);
-  const [includeParticipantNames, setIncludeParticipantNames] = useState(false);
+  const [includeParticipantNames, setIncludeParticipantNames] = useState(true);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -302,7 +302,7 @@ export function ExportPreviewModal({
               Include participant names in exported image
             </span>
             <span className="mt-0.5 block text-[#8696A0]">
-              Off by default. Phone numbers and raw message contents are never exported.
+              Uncheck to anonymize names as Participant 1, 2. Phone numbers and raw messages are never exported.
             </span>
           </div>
         </label>

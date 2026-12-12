@@ -3,7 +3,7 @@ import type { ExportCardPayload, ExportSummaryPayload } from './privacySanitizer
 const CARD_WIDTH = 1080;
 const CARD_HEIGHT = 1920;
 const SUMMARY_WIDTH = 1080;
-const SUMMARY_HEIGHT = 1440;
+const SUMMARY_HEIGHT = 1560;
 
 const COLORS = {
   bgPrimary: '#0B141A',
@@ -314,7 +314,7 @@ export function renderSummaryToCanvas(payload: ExportSummaryPayload): HTMLCanvas
     ctx.font = `700 26px ${FONT_STACK}`;
     ctx.fillText('WRAPPED AWARDS', 80, awardsY);
 
-    payload.topAwards.slice(0, 3).forEach((award, idx) => {
+    payload.topAwards.slice(0, 4).forEach((award, idx) => {
       const rowY = awardsY + 30 + idx * 86;
       drawRoundedRect(ctx, 80, rowY, SUMMARY_WIDTH - 160, 72, 20);
       ctx.fillStyle = COLORS.bgSecondary;

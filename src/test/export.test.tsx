@@ -132,7 +132,7 @@ describe('Phase 7 Sharing & Image Export', () => {
       buildExportSummaryPayload(result, { includeParticipantNames: false }),
     );
     expect(summaryCanvas.width).toBe(1080);
-    expect(summaryCanvas.height).toBe(1440);
+    expect(summaryCanvas.height).toBe(1560);
 
     const blob = await canvasToPngBlob(cardCanvas);
     expect(blob.type).toBe('image/png');
@@ -211,7 +211,7 @@ describe('Phase 7 Sharing & Image Export', () => {
     ).toBeInTheDocument();
 
     const consentCheckbox = screen.getByRole('checkbox');
-    expect(consentCheckbox).not.toBeChecked();
+    expect(consentCheckbox).toBeChecked();
 
     fireEvent.click(screen.getByRole('button', { name: /Complete Summary/i }));
     fireEvent.click(screen.getByRole('button', { name: /Download PNG/i }));

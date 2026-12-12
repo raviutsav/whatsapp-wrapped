@@ -5,9 +5,10 @@ import { PageContainer } from './PageContainer';
 
 export interface AppShellProps {
   children: ReactNode;
+  onLogoClick?: () => void;
 }
 
-export function AppShell({ children }: AppShellProps) {
+export function AppShell({ children, onLogoClick }: AppShellProps) {
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-hidden bg-[#0B141A] text-[#E9EDEF]">
       {/* Subtle ambient WhatsApp green glow */}
@@ -19,7 +20,12 @@ export function AppShell({ children }: AppShellProps) {
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-30 border-b border-[rgba(134,150,160,0.14)] bg-[#111B21]/85 backdrop-blur-md">
         <PageContainer className="flex h-14 sm:h-16 items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            onClick={onLogoClick}
+            aria-label="Go to WhatsApp Wrapped home"
+            className="flex min-w-0 items-center gap-2.5 sm:gap-3 rounded-xl text-left transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] cursor-pointer"
+          >
             <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-[#0B141A] shadow-[0_0_20px_rgba(37,211,102,0.28)]">
               <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5 stroke-[2.25]" />
             </div>
@@ -28,7 +34,7 @@ export function AppShell({ children }: AppShellProps) {
                 WhatsApp Wrapped
               </Text>
             </div>
-          </div>
+          </button>
 
           <Badge
             tone="accent"

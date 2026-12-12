@@ -140,7 +140,7 @@ export function App() {
   };
 
   return (
-    <AppShell>
+    <AppShell onLogoClick={() => setStep('landing')}>
       {step === 'landing' ? (
         <LandingPage onStartUpload={() => setStep('upload')} />
       ) : null}

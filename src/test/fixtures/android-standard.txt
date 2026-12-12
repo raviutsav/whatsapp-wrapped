@@ -1,0 +1,6 @@
+14/05/2024, 09:15 - Messages and calls are end-to-end encrypted. No one outside of this chat, not even WhatsApp, can read or listen to them. Tap to learn more.
+14/05/2024, 09:16 - Alice: Hey! Are we still on for coffee today?
+14/05/2024, 09:18 - Bob: Yes! Meet at 10:30?
+14/05/2024, 09:19 - Alice: <Media omitted>
+14/05/2024, 09:20 - Bob: This message was deleted
+14/05/2024, 09:21 - Alice: Perfect, see you soon.

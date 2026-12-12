@@ -1,0 +1,6 @@
+This orphan line sits before any valid message header
+Another stray headerless line
+21/09/2024, 09:00 - Alice: Valid message one
+21/09/2024, 25:99 - Bob: Malformed hour/minute line preserved as continuation
+30/02/2024, 10:00 - Bob: Impossible calendar date
+21/09/2024, 09:05 - Alice: Valid message two

@@ -1,0 +1,4 @@
+05/21/2024, 12:00 am - Alice: Midnight check
+05/21/2024, 12:05 pm - Bob: Noon check
+05/21/24, 11:59 p.m. - Alice: Late night 2-digit year
+05/22/2024, 00:05:30 - Bob: 24-hour with seconds

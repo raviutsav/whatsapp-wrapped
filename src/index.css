@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core WhatsApp Dark Palette */
+  --color-bg-primary: #0B141A;
+  --color-bg-secondary: #111B21;
+  --color-bg-card: #202C33;
+  --color-bg-elevated: #2A3942;
+
+  /* Brand & Accent */
+  --color-accent-green: #25D366;
+  --color-accent-green-hover: #1EBE5D;
+  --color-accent-teal: #00A884;
+
+  /* Typography Colors */
+  --color-text-primary: #E9EDEF;
+  --color-text-secondary: #8696A0;
+  --color-text-muted: #667781;
+
+  /* Borders */
+  --color-border-subtle: rgba(134, 150, 160, 0.16);
+  --color-border-strong: rgba(134, 150, 160, 0.28);
+
+  /* Font Family */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-hero: 1.75rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.32);
+  --shadow-glow-green: 0 0 36px rgba(37, 211, 102, 0.16);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0B141A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #202C33;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2A3942;
+  }
+}
+
+@keyframes story-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-story-enter {
+  animation: story-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+

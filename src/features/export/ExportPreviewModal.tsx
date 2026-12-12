@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Check, Download, Image as ImageIcon, Lock, Share2, X } from 'lucide-react';
 import { Button, Text } from '@/components/ui';
 import { buildStoryDeck, type StorySlide } from '@/features/wrapped/buildStoryDeck';
+import { trackEvent } from '@/lib/analytics';
 import type { WrappedComputationResult } from '@/workers/chatProcessorClient';
 import {
   buildExportCardPayload,
@@ -132,6 +133,7 @@ export function ExportPreviewModal({
     try {
       const blob = await canvasToPngBlob(activeCanvas);
       downloadImageBlob(blob, filename);
+      trackEvent('card_exported', { export_mode: mode, outcome: 'downloaded' });
       setStatusMessage('PNG downloaded.');
     } catch (err) {
       setStatusMessage(
@@ -156,8 +158,10 @@ export function ExportPreviewModal({
         'WhatsApp Wrapped',
       );
       if (outcome === 'shared') {
+        trackEvent('card_exported', { export_mode: mode, outcome: 'shared' });
         setStatusMessage('Shared successfully.');
       } else if (outcome === 'downloaded') {
+        trackEvent('card_exported', { export_mode: mode, outcome: 'downloaded' });
         setStatusMessage('PNG downloaded.');
       }
     } catch (err) {

@@ -43,7 +43,7 @@ export function AppShell({ children }: AppShellProps) {
       <footer className="border-t border-[rgba(134,150,160,0.14)] bg-[#111B21]/60 py-6">
         <PageContainer className="flex flex-col items-center justify-between gap-2 sm:flex-row">
           <Text variant="caption" tone="secondary">
-            Your chats never leave your device. Zero uploads, zero tracking.
+            Your chats never leave your device. Zero file uploads.
           </Text>
           <div className="flex items-center gap-3 text-xs text-[#667781]">
             <span>WhatsApp Wrapped &middot; Browser-Only Processing</span>

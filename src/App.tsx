@@ -10,6 +10,7 @@ import { FileUploadView } from '@/features/upload/FileUploadView';
 import { ProcessingView } from '@/features/upload/ProcessingView';
 import { WrappedExperience } from '@/features/wrapped/WrappedExperience';
 import { LandingPage } from '@/pages/LandingPage';
+import { trackEvent } from '@/lib/analytics';
 import type { ParseResult } from '@/parser';
 import {
   ChatProcessorClient,
@@ -83,6 +84,9 @@ export function App() {
       setParseResult(result);
       setLastSelection(null);
       setWrappedResult(null);
+      trackEvent('chat_uploaded', {
+        file_format: file.name.toLowerCase().endsWith('.zip') ? 'zip' : 'txt',
+      });
       setStep('configure');
     } catch (err) {
       setUploadError(
@@ -117,6 +121,9 @@ export function App() {
       });
 
       setWrappedResult(computed);
+      trackEvent('wrapped_generated', {
+        chat_type: selection.isGroup ? 'group' : 'individual',
+      });
       setStep('ready');
     } finally {
       setIsGenerating(false);

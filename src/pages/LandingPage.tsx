@@ -42,7 +42,7 @@ export function LandingPage({ onStartUpload }: LandingPageProps) {
         </div>
 
         <Text variant="caption" tone="muted" className="mt-4">
-          Works with Android &amp; iOS <code className="text-[#E9EDEF]">.txt</code> and <code className="text-[#E9EDEF]">.zip</code> exports &middot; Zero uploads, zero tracking
+          Works with Android &amp; iOS <code className="text-[#E9EDEF]">.txt</code> and <code className="text-[#E9EDEF]">.zip</code> exports &middot; Zero chat uploads
         </Text>
       </section>
 

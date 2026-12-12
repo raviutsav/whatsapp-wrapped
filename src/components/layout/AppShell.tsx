@@ -45,9 +45,18 @@ export function AppShell({ children }: AppShellProps) {
           <Text variant="caption" tone="secondary">
             Your chats never leave your device. Zero uploads, zero tracking.
           </Text>
-          <Text variant="caption" tone="muted">
-            WhatsApp Wrapped &middot; Browser-Only Processing
-          </Text>
+          <div className="flex items-center gap-3 text-xs text-[#667781]">
+            <span>WhatsApp Wrapped &middot; Browser-Only Processing</span>
+            <span aria-hidden="true">&middot;</span>
+            <a
+              href="https://github.com/raviutsav/whatsapp-wrapped"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#8696A0] transition-colors hover:text-[#25D366]"
+            >
+              GitHub
+            </a>
+          </div>
         </PageContainer>
       </footer>
     </div>

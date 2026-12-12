@@ -16,14 +16,17 @@ export type AnalyticsEvent =
       };
     };
 
+const DEFAULT_GA_MEASUREMENT_ID = 'G-FC7SZTVKWX';
+
 let initialized = false;
 
 function getMeasurementId(): string | null {
-  const id = import.meta.env.VITE_GA_MEASUREMENT_ID;
-  if (typeof id !== 'string') {
+  const envId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+  const candidate = envId === undefined ? DEFAULT_GA_MEASUREMENT_ID : envId;
+  if (typeof candidate !== 'string') {
     return null;
   }
-  const trimmed = id.trim();
+  const trimmed = candidate.trim();
   return /^G-[A-Z0-9]+$/i.test(trimmed) ? trimmed : null;
 }
 

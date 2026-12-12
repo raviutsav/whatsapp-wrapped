@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, Download, Image as ImageIcon, Lock, Share2, X } from 'lucide-react';
+import { Check, Download, Image as ImageIcon, Lock, MessageCircle, Share2, X } from 'lucide-react';
 import { Button, Text } from '@/components/ui';
 import { buildStoryDeck, type StorySlide } from '@/features/wrapped/buildStoryDeck';
 import { trackEvent } from '@/lib/analytics';
@@ -14,6 +14,7 @@ import {
   renderSummaryToCanvas,
 } from './renderExportImage';
 import {
+  buildWhatsAppShareUrl,
   canShareFiles,
   downloadImageBlob,
   shareOrDownloadImage,
@@ -318,7 +319,16 @@ export function ExportPreviewModal({
         ) : null}
 
         {/* Actions */}
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-end">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-end">
+          <a
+            href={buildWhatsAppShareUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-[#25D366]/40 bg-[#25D366]/12 px-4 text-sm font-medium text-[#25D366] transition-colors hover:bg-[#25D366]/20"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>Share on WhatsApp</span>
+          </a>
           {shareSupported ? (
             <Button
               variant="secondary"

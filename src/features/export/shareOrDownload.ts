@@ -1,5 +1,15 @@
 export type ShareOutcome = 'shared' | 'downloaded' | 'cancelled';
 
+export const SITE_URL = 'https://whatswrappedinwhatsapp.vercel.app/';
+
+export const WHATSAPP_SHARE_TEXT =
+  `Check out my WhatsApp Wrapped! Generate yours privately in your browser: ${SITE_URL}`;
+
+export function buildWhatsAppShareUrl(customText?: string): string {
+  const text = customText ?? WHATSAPP_SHARE_TEXT;
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
 export function canShareFiles(): boolean {
   if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
     return false;
@@ -39,7 +49,7 @@ export async function shareOrDownloadImage(
     try {
       await navigator.share({
         title,
-        text: 'Made with WhatsApp Wrapped',
+        text: WHATSAPP_SHARE_TEXT,
         files: [file],
       });
       return 'shared';

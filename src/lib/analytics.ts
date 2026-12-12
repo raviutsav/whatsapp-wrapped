@@ -42,17 +42,27 @@ export function initAnalytics(): boolean {
 
   initialized = true;
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
-  };
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag() {
+      // gtag.js requires the native Arguments object rather than a rest Array
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    };
+  }
 
-  window.gtag('js', new Date());
-  window.gtag('config', measurementId, { anonymize_ip: true });
+  const existingScript = document.querySelector(
+    'script[src*="googletagmanager.com/gtag/js"]',
+  );
 
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-  document.head.appendChild(script);
+  if (!existingScript) {
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId, { anonymize_ip: true });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    document.head.appendChild(script);
+  }
 
   return true;
 }

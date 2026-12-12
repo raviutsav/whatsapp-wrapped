@@ -6,6 +6,7 @@ import {
   type ChatStatistics,
   type ConversationMetadata,
 } from '@/stats';
+import ChatProcessorWorker from './chatProcessor.worker?worker&inline';
 import type {
   ProcessingStage,
   WorkerRequest,
@@ -32,18 +33,66 @@ function nextId(): string {
 
 export class ChatProcessorClient {
   private worker: Worker | null = null;
+  private workerFailed = false;
 
   private getWorker(): Worker | null {
-    if (typeof Worker === 'undefined') {
+    if (this.workerFailed || typeof Worker === 'undefined') {
       return null;
     }
     if (!this.worker) {
-      this.worker = new Worker(
-        new URL('./chatProcessor.worker.ts', import.meta.url),
-        { type: 'module' },
-      );
+      try {
+        this.worker = new ChatProcessorWorker();
+      } catch {
+        this.workerFailed = true;
+        return null;
+      }
     }
     return this.worker;
+  }
+
+  private parseLocally(
+    rawText: string,
+    options?: ParseOptions,
+    onProgress?: (update: ProgressUpdate) => void,
+  ): ParseResult {
+    onProgress?.({
+      stage: 'PARSING',
+      percent: 50,
+      message: 'Parsing messages and resolving timestamps...',
+    });
+    const result = parseWhatsAppChat(rawText, options);
+    onProgress?.({
+      stage: 'DONE',
+      percent: 100,
+      message: 'Chat parsed successfully.',
+    });
+    return result;
+  }
+
+  private computeLocally(
+    params: {
+      messages: ChatMessage[];
+      selectedUser: string | null;
+      startDate: Date | null;
+      endDate: Date | null;
+      metadata?: ConversationMetadata;
+    },
+    onProgress?: (update: ProgressUpdate) => void,
+  ): WrappedComputationResult {
+    const statistics = computeStatistics({
+      messages: params.messages,
+      selectedUser: params.selectedUser,
+      startDate: params.startDate,
+      endDate: params.endDate,
+      ...(params.metadata ? { metadata: params.metadata } : {}),
+    });
+    const insights = generateWrappedInsights(statistics);
+    onProgress?.({
+      stage: 'DONE',
+      percent: 100,
+      message: 'Wrapped ready.',
+    });
+    return { statistics, insights };
   }
 
   async parseChat(
@@ -59,19 +108,7 @@ export class ChatProcessorClient {
 
     const worker = this.getWorker();
     if (!worker) {
-      // Fallback for test environments without Web Worker support (e.g. jsdom)
-      onProgress?.({
-        stage: 'PARSING',
-        percent: 50,
-        message: 'Parsing messages and resolving timestamps...',
-      });
-      const result = parseWhatsAppChat(rawText, options);
-      onProgress?.({
-        stage: 'DONE',
-        percent: 100,
-        message: 'Chat parsed successfully.',
-      });
-      return result;
+      return this.parseLocally(rawText, options, onProgress);
     }
 
     const id = nextId();
@@ -96,9 +133,19 @@ export class ChatProcessorClient {
         }
       };
 
-      const handleError = (err: ErrorEvent) => {
+      const handleError = () => {
         cleanup();
-        reject(new Error(err.message || 'Worker failed while parsing chat.'));
+        this.workerFailed = true;
+        this.terminate();
+        try {
+          resolve(this.parseLocally(rawText, options, onProgress));
+        } catch (err) {
+          reject(
+            err instanceof Error
+              ? err
+              : new Error('Failed to parse chat export locally.'),
+          );
+        }
       };
 
       const cleanup = () => {
@@ -139,20 +186,7 @@ export class ChatProcessorClient {
 
     const worker = this.getWorker();
     if (!worker) {
-      const statistics = computeStatistics({
-        messages: params.messages,
-        selectedUser: params.selectedUser,
-        startDate: params.startDate,
-        endDate: params.endDate,
-        ...(params.metadata ? { metadata: params.metadata } : {}),
-      });
-      const insights = generateWrappedInsights(statistics);
-      onProgress?.({
-        stage: 'DONE',
-        percent: 100,
-        message: 'Wrapped ready.',
-      });
-      return { statistics, insights };
+      return this.computeLocally(params, onProgress);
     }
 
     const id = nextId();
@@ -177,9 +211,19 @@ export class ChatProcessorClient {
         }
       };
 
-      const handleError = (err: ErrorEvent) => {
+      const handleError = () => {
         cleanup();
-        reject(new Error(err.message || 'Worker failed while computing Wrapped.'));
+        this.workerFailed = true;
+        this.terminate();
+        try {
+          resolve(this.computeLocally(params, onProgress));
+        } catch (err) {
+          reject(
+            err instanceof Error
+              ? err
+              : new Error('Failed to compute Wrapped locally.'),
+          );
+        }
       };
 
       const cleanup = () => {
